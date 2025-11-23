@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Silicon (Si)</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#1a1a2e,#2e2e4d,#4d4d6b,#1a1a2e);
+    background-size:300% 300%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+    padding-bottom:60px;
+}
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    text-align:center;
+    margin-top:30px;
+    font-size:42px;
+    text-shadow:0 0 18px #66ccff;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 0 25px rgba(102,204,255,0.25);
+    backdrop-filter:blur(10px);
+}
+.section-title{
+    font-size:26px;
+    margin-bottom:10px;
+    color:#b3e6ff;
+    text-shadow:0 0 8px #e0f7ff;
+}
+
+/* Atom */
+.atom-container{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+.atom{
+    position:relative;
+    width:500px;
+    height:500px;
+}
+.nucleus{
+    position:absolute;
+    width:120px;height:120px;
+    background:#b3e6ff;
+    color:black;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-weight:bold;
+    font-size:22px;
+    box-shadow:0 0 20px #e0f7ff;
+}
+
+.orbit{
+    position:absolute;
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:50%;
+    animation:rotate linear infinite;
+}
+.electron{
+    width:14px;height:14px;
+    background:#ccf2ff;
+    border-radius:50%;
+    position:absolute;
+    top:-7px;left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 8px #e0f7ff;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.orbit.k{width:120px;height:120px;top:190px;left:190px;animation-duration:4s;}
+.orbit.l{width:220px;height:220px;top:140px;left:140px;animation-duration:6s;}
+.orbit.m{width:300px;height:300px;top:100px;left:100px;animation-duration:8s;}
+</style>
+</head>
+
+<body>
+
+<h1>Nguyên tố Silicon (Si)</h1>
+
+<!-- Thông tin cơ bản -->
+<div class="card">
+<div class="section-title">Thông tin cơ bản</div>
+<p><b>Kí hiệu:</b> Si</p>
+<p><b>Tên tiếng Việt:</b> Silicon</p>
+<p><b>Tên tiếng Anh:</b> Silicon</p>
+<p><b>Phiên âm:</b> /ˈsɪlɪkən/</p>
+<p><b>Số hiệu nguyên tử:</b> 14</p>
+<p><b>Nguyên tử khối:</b> 28.09</p>
+<p><b>Độ âm điện:</b> 1.90</p>
+<p><b>Nhóm:</b> IVA (14)</p>
+<p><b>Chu kì:</b> 3</p>
+<p><b>Cấu hình electron:</b> [Ne] 3s² 3p²</p>
+<p><b>Số oxi hóa:</b> -4, +2, +4</p>
+</div>
+
+<!-- Phát âm -->
+<div class="card">
+<div class="section-title">Phát âm</div>
+<button onclick="speak('Silicon','en-GB')">Anh - UK</button>
+<button onclick="speak('Silicon','en-US')">Anh - US</button>
+<button onclick="speak('Silicon','vi-VN')">Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text,lang){
+    let u=new SpeechSynthesisUtterance(text);
+    u.lang=lang;
+    speechSynthesis.speak(u);
+}
+</script>
+
+<!-- Electron Model -->
+<div class="card">
+<div class="section-title">Mô hình nguyên tử — Electron động</div>
+
+<div class="atom-container">
+<div class="atom">
+
+<div class="nucleus">Si<br>Z=14</div>
+
+<!-- K -->
+<div class="orbit k">
+<script>
+let K=document.currentScript.parentNode;
+for(let i=0;i<2;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*180}deg) translateX(60px)`;
+    K.appendChild(e);
+}
+</script>
+</div>
+
+<!-- L (8e) -->
+<div class="orbit l">
+<script>
+let L=document.currentScript.parentNode;
+for(let i=0;i<8;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*45}deg) translateX(110px)`;
+    L.appendChild(e);
+}
+</script>
+</div>
+
+<!-- M (4e) -->
+<div class="orbit m">
+<script>
+let M=document.currentScript.parentNode;
+for(let i=0;i<4;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*90}deg) translateX(150px)`;
+    M.appendChild(e);
+}
+</script>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Tính chất vật lí -->
+<div class="card">
+<div class="section-title">Tính chất vật lí</div>
+<ul>
+<li>Phi kim, bán dẫn, cứng nhưng giòn.</li>
+<li>Dạng tinh thể lập phương kim cương.</li>
+<li>Nhiệt độ nóng chảy: 1414°C.</li>
+<li>Dẫn điện và dẫn nhiệt tốt dưới dạng tinh thể đặc biệt.</li>
+</ul>
+</div>
+
+<!-- Tính chất hóa học -->
+<div class="card">
+<div class="section-title">Tính chất hóa học</div>
+<ul>
+<li>Phản ứng với halogen: Si + 2Cl₂ → SiCl₄</li>
+<li>Phản ứng với oxi khi đun nóng: Si + O₂ → SiO₂</li>
+<li>Phản ứng với kiềm nóng: Si + 2NaOH → Na₂SiO₃ + H₂</li>
+</ul>
+</div>
+
+<!-- Ứng dụng -->
+<div class="card">
+<div class="section-title">Ứng dụng</div>
+<ul>
+<li>Chủ yếu trong ngành điện tử, vi mạch, bán dẫn.</li>
+<li>Sản xuất thủy tinh, gốm, vật liệu chịu nhiệt.</li>
+<li>Hợp kim và vật liệu silicon-carbide.</li>
+</ul>
+</div>
+
+<!-- PTHH -->
+<div class="card">
+<div class="section-title">Phương trình hóa học tiêu biểu</div>
+<ul>
+<li>Si + O₂ → SiO₂</li>
+<li>Si + 2Cl₂ → SiCl₄</li>
+<li>Si + 2NaOH → Na₂SiO₃ + H₂</li>
+</ul>
+</div>
+
+</body>
+</html>
